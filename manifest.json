@@ -1,0 +1,9 @@
+{
+  "name": "JejakAman — Digital Investigation Support",
+  "short_name": "JejakAman",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06101c",
+  "theme_color": "#07111f",
+  "description": "Prototipe portal bantuan investigasi digital berbasis sumber publik dan integritas barang bukti."
+}

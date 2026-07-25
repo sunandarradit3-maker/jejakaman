@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="JejakAman adalah prototipe portal bantuan investigasi digital berbasis OSINT publik, pengelolaan laporan, dan integritas barang bukti digital." />
+  <title>JejakAman — Portal Bantuan Investigasi Digital</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <noscript>Aplikasi ini membutuhkan JavaScript agar dapat digunakan.</noscript>
+
+  <header class="topbar">
+    <a class="brand" href="#beranda" aria-label="JejakAman beranda">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <path d="M24 3 41 10v12c0 11-6.8 19.2-17 23C13.8 41.2 7 33 7 22V10L24 3Z" fill="currentColor" opacity=".16"/>
+          <path d="M24 6.8 37.5 12v10c0 8.7-5.1 15.3-13.5 19-8.4-3.7-13.5-10.3-13.5-19V12L24 6.8Z" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <path d="m17.5 24.4 4.2 4.2 9-10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span><strong>JejakAman</strong><small>Digital Investigation Support</small></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#alur">Alur</a>
+      <a href="#hukum">Batas Hukum</a>
+      <button class="btn btn-secondary" data-open="osintModal">OSINT Publik</button>
+      <button class="btn btn-primary" data-open="caseModal">Buat Laporan</button>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Buka menu">☰</button>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" hidden>
+    <a href="#fitur">Fitur</a>
+    <a href="#alur">Alur</a>
+    <a href="#hukum">Batas Hukum</a>
+    <button class="btn btn-secondary" data-open="osintModal">OSINT Publik</button>
+    <button class="btn btn-primary" data-open="caseModal">Buat Laporan</button>
+  </nav>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> Prototipe investigasi digital yang bertanggung jawab</div>
+          <h1>Membantu penanganan kasus digital dengan <em>bukti yang rapi</em>, bukan peretasan.</h1>
+          <p>Portal untuk menerima laporan korban, menyusun kronologi, menjaga integritas barang bukti, dan membantu penyelidikan melalui informasi yang tersedia secara sah dan terbuka.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-open="caseModal">Laporkan Kasus</button>
+            <button class="btn btn-ghost btn-lg" data-open="workspaceModal">Buka Workspace Demo</button>
+          </div>
+          <div class="trust-row">
+            <span>✓ Tanpa eksploitasi</span>
+            <span>✓ Tanpa akses ilegal</span>
+            <span>✓ Chain of custody</span>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="Ringkasan dashboard demo">
+          <div class="panel-head">
+            <div>
+              <small>COMMAND CENTER</small>
+              <strong>Status Penanganan</strong>
+            </div>
+            <span class="live-dot">DEMO LOKAL</span>
+          </div>
+          <div class="metric-grid">
+            <article><span>Laporan aktif</span><strong id="metricActive">3</strong><small>tersimpan di perangkat</small></article>
+            <article><span>Bukti terverifikasi</span><strong id="metricEvidence">8</strong><small>hash SHA-256</small></article>
+            <article><span>Perlu verifikasi</span><strong id="metricReview">2</strong><small>identitas / kewenangan</small></article>
+          </div>
+          <div class="case-stream" id="heroCaseStream"></div>
+          <div class="panel-foot">
+            <span>🔒 Tidak mengunggah data ke server</span>
+            <button class="link-btn" data-open="workspaceModal">Lihat semua →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logos-strip" aria-label="Prinsip platform">
+      <span>LEGAL BY DESIGN</span><i></i><span>PUBLIC-SOURCE OSINT</span><i></i><span>EVIDENCE INTEGRITY</span><i></i><span>ROLE-BASED WORKFLOW</span>
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="section-heading">
+        <div><span class="kicker">SISTEM INTI</span><h2>Dari laporan mentah menjadi berkas yang terstruktur.</h2></div>
+        <p>Fitur demo dirancang agar petugas, pendamping korban, dan analis dapat bekerja dalam satu alur tanpa menyentuh metode ilegal.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card featured">
+          <span class="feature-icon">⌁</span>
+          <h3>Intake & Triase Kasus</h3>
+          <p>Klasifikasi penipuan, pencurian akun, ancaman, impersonasi, transaksi fiktif, dan kasus digital lainnya.</p>
+          <ul><li>Nomor laporan otomatis</li><li>Penilaian prioritas awal</li><li>Checklist data wajib</li></ul>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">#</span>
+          <h3>Hash Barang Bukti</h3>
+          <p>Menghitung SHA‑256 file di perangkat untuk mencatat sidik digital dan membantu menjaga integritas bukti.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">◎</span>
+          <h3>OSINT Sumber Publik</h3>
+          <p>Menyusun tautan pencarian terbuka berdasarkan indikator kasus tanpa bypass, scraping agresif, atau akses akun.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">↗</span>
+          <h3>Timeline & Eskalasi</h3>
+          <p>Mencatat siapa melakukan apa, kapan, dan alasan setiap perubahan status atau eskalasi kasus.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">◫</span>
+          <h3>Ekspor Berkas</h3>
+          <p>Ekspor ringkasan laporan ke JSON untuk audit internal atau integrasi tahap berikutnya.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section workflow" id="alur">
+      <div class="section-heading compact">
+        <div><span class="kicker">ALUR KERJA</span><h2>Empat tahap penanganan yang dapat diaudit.</h2></div>
+      </div>
+      <div class="steps">
+        <article><b>01</b><h3>Terima laporan</h3><p>Korban memasukkan kronologi, kanal kejadian, kerugian, dan indikator awal.</p></article>
+        <article><b>02</b><h3>Validasi bukti</h3><p>File dihitung hash-nya, metadata dicatat, dan sumber bukti diberi label.</p></article>
+        <article><b>03</b><h3>Analisis publik</h3><p>Petugas melakukan pencarian pada sumber terbuka yang relevan dan sah.</p></article>
+        <article><b>04</b><h3>Eskalasi resmi</h3><p>Kasus diteruskan melalui mekanisme kewenangan resmi, bukan tindakan mandiri.</p></article>
+      </div>
+    </section>
+
+    <section class="section legal" id="hukum">
+      <div class="legal-card">
+        <div class="legal-copy">
+          <span class="kicker">LEGAL & ETHICAL GUARDRAILS</span>
+          <h2>Teknologi ini tidak boleh dipakai untuk doxxing, vigilante, atau akses tanpa izin.</h2>
+          <p>JejakAman hanya memfasilitasi pencatatan kasus dan penelusuran informasi yang tersedia secara publik. Permintaan data privat, identitas pelanggan, log platform, atau tindakan pemblokiran harus dilakukan melalui proses hukum dan lembaga berwenang.</p>
+        </div>
+        <div class="legal-checks">
+          <span>✕ Peretasan akun</span>
+          <span>✕ Melacak lokasi real-time</span>
+          <span>✕ Membuka data privat</span>
+          <span>✕ Menyebarkan identitas terduga</span>
+          <span class="ok">✓ Preservasi bukti</span>
+          <span class="ok">✓ Analisis sumber publik</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <strong>JejakAman</strong>
+      <p>Prototipe nonresmi untuk demonstrasi alur bantuan investigasi digital yang sah.</p>
+    </div>
+    <div class="footer-note">Bukan situs resmi Polri • Jangan memasukkan data rahasia pada versi demo</div>
+  </footer>
+
+  <!-- Case Modal -->
+  <dialog class="modal" id="caseModal">
+    <form method="dialog" class="modal-shell" id="caseForm">
+      <div class="modal-head">
+        <div><small>LAPORAN BARU</small><h2>Catat kasus digital</h2></div>
+        <button class="icon-btn" value="cancel" aria-label="Tutup">×</button>
+      </div>
+      <div class="notice warning">Versi demo: data hanya disimpan di browser perangkat ini. Jangan masukkan NIK, kata sandi, token, atau data sangat sensitif.</div>
+
+      <div class="form-grid">
+        <label>Nama pelapor / inisial<input name="reporter" maxlength="80" required placeholder="Contoh: R.A. / Unit SPKT" /></label>
+        <label>Jenis kasus<select name="type" required>
+          <option value="">Pilih jenis kasus</option>
+          <option>Penipuan transaksi</option><option>Pengambilalihan akun</option><option>Impersonasi</option><option>Ancaman / pemerasan</option><option>Marketplace fiktif</option><option>Investasi ilegal</option><option>Lainnya</option>
+        </select></label>
+        <label>Kanal kejadian<select name="channel" required><option value="">Pilih kanal</option><option>WhatsApp</option><option>Instagram</option><option>Facebook</option><option>Telegram</option><option>Marketplace</option><option>Website</option><option>Email</option><option>Lainnya</option></select></label>
+        <label>Estimasi kerugian (Rp)<input name="loss" type="number" min="0" step="1000" placeholder="0" /></label>
+        <label class="span-2">Indikator awal<input name="indicator" maxlength="160" placeholder="Nomor rekening, username, domain, email, atau nomor telepon" /></label>
+        <label class="span-2">Kronologi<textarea name="chronology" required minlength="20" maxlength="2000" placeholder="Tuliskan urutan kejadian, tanggal, komunikasi, transaksi, dan tindakan yang sudah dilakukan."></textarea></label>
+      </div>
+
+      <div class="evidence-box">
+        <div><strong>Barang bukti digital</strong><small>Hash dihitung lokal, file tidak diunggah.</small></div>
+        <label class="file-drop">Pilih file bukti<input id="evidenceInput" type="file" multiple /></label>
+        <div id="evidenceList" class="evidence-list"></div>
+      </div>
+
+      <label class="consent"><input type="checkbox" required /> Saya menyatakan laporan dibuat untuk tujuan penanganan yang sah dan data yang diberikan dapat dipertanggungjawabkan.</label>
+
+      <div class="modal-actions"><button class="btn btn-ghost" value="cancel">Batal</button><button class="btn btn-primary" id="submitCase" type="submit" value="default">Simpan Laporan</button></div>
+    </form>
+  </dialog>
+
+  <!-- OSINT Modal -->
+  <dialog class="modal" id="osintModal">
+    <form method="dialog" class="modal-shell" id="osintForm">
+      <div class="modal-head"><div><small>PUBLIC-SOURCE OSINT</small><h2>Susun pencarian terbuka</h2></div><button class="icon-btn" value="cancel" aria-label="Tutup">×</button></div>
+      <div class="notice info">Tool ini hanya membuat tautan pencarian pada sumber publik. Jangan gunakan untuk mengganggu, mengintimidasi, atau menyebarkan identitas pihak lain.</div>
+      <div class="form-grid">
+        <label>Tipe indikator<select id="osintType"><option value="username">Username</option><option value="email">Email</option><option value="phone">Nomor telepon</option><option value="account">Nomor rekening</option><option value="domain">Domain / URL</option></select></label>
+        <label>Nilai indikator<input id="osintValue" maxlength="160" required placeholder="Masukkan indikator kasus" /></label>
+        <label class="span-2">Catatan analisis<textarea id="osintNote" maxlength="500" placeholder="Alasan pencarian, hubungan dengan laporan, dan sumber awal."></textarea></label>
+      </div>
+      <div id="osintResults" class="osint-results empty">Masukkan indikator untuk membuat tautan pencarian yang relevan.</div>
+      <div class="modal-actions"><button class="btn btn-ghost" value="cancel">Tutup</button><button class="btn btn-primary" id="buildOsint" type="button">Buat Tautan Pencarian</button></div>
+    </form>
+  </dialog>
+
+  <!-- Workspace Modal -->
+  <dialog class="modal modal-wide" id="workspaceModal">
+    <div class="modal-shell workspace-shell">
+      <div class="modal-head"><div><small>WORKSPACE DEMO</small><h2>Manajemen laporan</h2></div><button class="icon-btn" data-close="workspaceModal" aria-label="Tutup">×</button></div>
+      <div class="workspace-toolbar">
+        <div class="searchbox">⌕ <input id="caseSearch" placeholder="Cari nomor laporan, jenis, indikator…" /></div>
+        <select id="statusFilter"><option value="all">Semua status</option><option value="Baru">Baru</option><option value="Verifikasi">Verifikasi</option><option value="Analisis">Analisis</option><option value="Eskalasi">Eskalasi</option><option value="Selesai">Selesai</option></select>
+        <button class="btn btn-secondary" id="exportCases">Ekspor JSON</button>
+        <button class="btn btn-primary" data-open="caseModal">+ Laporan</button>
+      </div>
+      <div class="workspace-grid">
+        <aside class="case-list" id="caseList"></aside>
+        <section class="case-detail" id="caseDetail">
+          <div class="empty-state"><div>⌁</div><h3>Pilih laporan</h3><p>Detail kronologi, bukti, dan timeline akan muncul di sini.</p></div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
